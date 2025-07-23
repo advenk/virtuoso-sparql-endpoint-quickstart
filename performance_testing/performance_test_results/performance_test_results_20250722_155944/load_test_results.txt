@@ -1,0 +1,57 @@
+Starting Load Testing for: http://95.217.58.54:8890/sparql
+Results will be saved to: load_test_results_20250722_160116
+Test 1: Basic Connectivity Test
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   326  100   244  100    82  19596   6585 --:--:-- --:--:-- --:--:-- 27166
+Response Time: 0.012451s
+Status: 200
+⚠️ Apache Bench not found, skipping ab tests
+⚠️ Siege not found, skipping siege tests
+Test 4: Custom Concurrent Load Test
+  Testing 1 concurrent requests...
+    Success Rate: 100.0%
+    Avg Response Time: 0.012s
+    Median Response Time: 0.012s
+    Min/Max: 0.012s / 0.015s
+  Testing 5 concurrent requests...
+    Success Rate: 100.0%
+    Avg Response Time: 0.017s
+    Median Response Time: 0.016s
+    Min/Max: 0.013s / 0.023s
+  Testing 10 concurrent requests...
+    Success Rate: 100.0%
+    Avg Response Time: 0.025s
+    Median Response Time: 0.023s
+    Min/Max: 0.016s / 0.041s
+  Testing 20 concurrent requests...
+    Success Rate: 100.0%
+    Avg Response Time: 0.045s
+    Median Response Time: 0.044s
+    Min/Max: 0.027s / 0.070s
+  Testing 50 concurrent requests...
+    Success Rate: 100.0%
+    Avg Response Time: 0.064s
+    Median Response Time: 0.069s
+    Min/Max: 0.017s / 0.102s
+  Results saved to load_test_results_20250722_160116/concurrent_test_results.json
+Test 5: Resource Monitoring
+  Monitoring system resources during load test...
+  Running heavy load test for 60 seconds...
+Total requests in 60s: 23488
+Requests per second: 391.47
+Test 6: Query Complexity Test
+  Testing query 1/5...
+0.000689s
+  Testing query 2/5...
+0.000727s
+  Testing query 3/5...
+0.000748s
+  Testing query 4/5...
+0.000714s
+  Testing query 5/5...
+0.000709s
+Generating Summary Report...
+Load testing completed!
+All results saved to: load_test_results_20250722_160116/
+Summary report: load_test_results_20250722_160116/summary_report.txt

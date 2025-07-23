@@ -1,0 +1,16 @@
+Hindi DBpedia SPARQL Endpoint Load Test Report
+============================================
+Date: Tue Jul 22 04:02:19 PM CEST 2025
+Endpoint: http://95.217.58.54:8890/sparql
+
+Test Results:
+3 test files generated
+
+System Information:
+Linux Ubuntu-2404-noble-amd64-base 6.8.0-63-generic #66-Ubuntu SMP PREEMPT_DYNAMIC Fri Jun 13 20:25:30 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+               total        used        free      shared  buff/cache   available
+Mem:            62Gi       2.6Gi        57Gi       1.0Mi       3.7Gi        60Gi
+Swap:           31Gi          0B        31Gi
+8 CPU cores available
+
+To view detailed results, check the files in: load_test_results_20250722_160116/

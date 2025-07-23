@@ -1,0 +1,26 @@
+Hindi DBpedia SPARQL Endpoint Performance Test Summary
+====================================================
+Date: Tue Jul 22 04:02:19 PM CEST 2025
+Endpoint: http://95.217.58.54:8890/sparql
+Container: hindi-sparql
+
+Test Files Generated:
+- docker_monitor.csv: Container resource monitoring
+- quick_test_results.txt: Quick performance test results
+- python_test_results.txt: Comprehensive Python test results
+- load_test_results.txt: Load test results
+
+Monitoring Duration: 30 seconds
+
+System Information:
+Linux Ubuntu-2404-noble-amd64-base 6.8.0-63-generic #66-Ubuntu SMP PREEMPT_DYNAMIC Fri Jun 13 20:25:30 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+Mem:            62Gi       2.6Gi        57Gi       1.0Mi       3.7Gi        60Gi
+8 CPU cores available
+
+Next Steps:
+1. Review all test results in this directory
+2. Analyze docker_monitor.csv for resource usage patterns
+3. Check for any performance bottlenecks
+4. Consider optimization based on results
+
+For detailed analysis, see PERFORMANCE_TESTING_GUIDE.md

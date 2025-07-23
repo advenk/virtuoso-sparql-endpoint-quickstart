@@ -1,0 +1,28 @@
+Quick Performance Test for Hindi DBpedia SPARQL Endpoint
+==========================================================
+Endpoint: http://95.217.58.54:8890/sparql
+
+Test 1: Basic Connectivity
+  Response time: 0.012065s
+  Status: Connected
+
+Test 2: Simple Query Performance
+  Query 1: 0.000706s
+  Query 2: 0.000768s
+  Query 3: 0.000854s
+
+Test 3: Complex Query Performance
+  Complex query: 0.000790s
+
+Test 4: Quick Load Test (5 concurrent requests)
+  Average: 0.020s
+  Min/Max: 0.014s / 0.025s
+  Success rate: 100.0%
+
+Quick test completed!
+
+For comprehensive testing, run:
+  python3 performance_test.py --endpoint http://95.217.58.54:8890/sparql
+  ./load_test.sh http://95.217.58.54:8890/sparql
+
+📖 See PERFORMANCE_TESTING_GUIDE.md for detailed instructions

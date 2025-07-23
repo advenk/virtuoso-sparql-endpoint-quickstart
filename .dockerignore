@@ -1,0 +1,14 @@
+virtuoso/
+prepared_data/
+*.log
+.git/
+.gitignore
+README.md
+docker-compose*.yml
+config.env
+prepare_data.py
+quickstart/
+test_queries.sparql
+load-existing-data.sh
+docker-compose-sparql-only.yml 
+performance_testing/
