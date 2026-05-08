@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hindi DBpedia</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --accent: #1677b8;
+      --accent-dark: #0f4d79;
+      --bg: #f5f8fb;
+      --text: #1f2933;
+      --muted: #5f6f7f;
+      --card: #ffffff;
+      --border: #dbe4ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(31, 41, 51, 0.06);
+    }
+
+    .nav {
+      align-items: center;
+      display: flex;
+      gap: 1.5rem;
+      justify-content: space-between;
+      margin: 0 auto;
+      max-width: 1120px;
+      padding: 0.9rem 1.25rem;
+    }
+
+    .brand {
+      color: var(--accent-dark);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(15, 77, 121, 0.94), rgba(22, 119, 184, 0.88)),
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.25), transparent 34%);
+      color: #ffffff;
+      padding: 4.5rem 1.25rem;
+    }
+
+    .hero-inner,
+    main {
+      margin: 0 auto;
+      max-width: 1120px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin: 0 0 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin: 0 0 2rem;
+      max-width: 760px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .button {
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 0.35rem;
+      color: var(--accent-dark);
+      display: inline-block;
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: #ffffff;
+    }
+
+    main {
+      padding: 2.2rem 1.25rem 4rem;
+    }
+
+    section {
+      margin-top: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      box-shadow: 0 8px 22px rgba(31, 41, 51, 0.06);
+      padding: 1.25rem;
+    }
+
+    .stat {
+      color: var(--accent-dark);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      color: var(--accent-dark);
+      font-size: 1.8rem;
+      line-height: 1.2;
+      margin: 0 0 1rem;
+    }
+
+    h3 {
+      margin: 0 0 0.35rem;
+    }
+
+    pre {
+      background: #102a43;
+      border-radius: 0.5rem;
+      color: #e6f6ff;
+      overflow-x: auto;
+      padding: 1rem;
+      white-space: pre-wrap;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/">Hindi DBpedia</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#quickstart">SPARQL</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#team">Team</a>
+        <a href="http://178.105.71.188:8890/sparql">Endpoint</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Hindi DBpedia</h1>
+      <p>
+        A Linked Open Data knowledge base extracted from the Hindi Wikipedia and
+        published as RDF through a public Virtuoso SPARQL endpoint.
+      </p>
+      <div class="actions">
+        <a class="button" href="http://178.105.71.188:8890/sparql">Open SPARQL endpoint</a>
+        <a class="button secondary" href="#quickstart">Try the example query</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about" class="card">
+      <h2>About The Project</h2>
+      <p>
+        DBpedia extracts structured information from Wikipedia and makes it
+        available on the Web as RDF. This Hindi chapter provides Hindi-language
+        resources under <a href="http://hi.dbpedia.org">hi.dbpedia.org</a>,
+        using DBpedia mappings, infobox data, redirects, coordinates and type
+        information from the Hindi Wikipedia dump.
+      </p>
+      <p>
+        The SPARQL endpoint is already available at
+        <a href="http://178.105.71.188:8890/sparql">http://178.105.71.188:8890/sparql</a>.
+      </p>
+    </section>
+
+    <section id="statistics">
+      <h2>Statistics</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="stat">323,416</div>
+          <div>Hindi Wikipedia pages in the source dump</div>
+        </div>
+        <div class="card">
+          <div class="stat">5.37M</div>
+          <div>RDF statements in extracted Turtle datasets</div>
+        </div>
+        <div class="card">
+          <div class="stat">13</div>
+          <div>Compressed Turtle datasets generated by the extraction</div>
+        </div>
+        <div class="card">
+          <div class="stat">263 MB</div>
+          <div>Compressed local dump and extracted dataset size</div>
+        </div>
+      </div>
+      <p class="muted">
+        Statistics are derived from the local extraction output for
+        <code>hiwiki-20260301</code>.
+      </p>
+    </section>
+
+    <section id="quickstart" class="card">
+      <h2>Quick Start</h2>
+      <p>
+        Paste this query into the SPARQL endpoint to list a sample of available
+        resource classes.
+      </p>
+      <pre>PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+
+SELECT DISTINCT ?class WHERE {
+  ?resource rdf:type ?class .
+}
+LIMIT 100</pre>
+      <p>
+        You can also browse known resources through the DBpedia page view, for
+        example <a href="http://178.105.71.188:8890/page/भारत">भारत</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Extracted Datasets</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset</th>
+            <th>Statements</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Infobox properties</td><td>1,754,661</td></tr>
+          <tr><td>Infobox test</td><td>1,379,221</td></tr>
+          <tr><td>Instance types transitive</td><td>617,852</td></tr>
+          <tr><td>Article templates</td><td>526,326</td></tr>
+          <tr><td>Mapping-based objects</td><td>398,996</td></tr>
+          <tr><td>Mapping-based literals</td><td>183,866</td></tr>
+          <tr><td>Article templates nested</td><td>135,006</td></tr>
+          <tr><td>Template parameters</td><td>123,671</td></tr>
+          <tr><td>Instance types</td><td>89,579</td></tr>
+          <tr><td>Redirects</td><td>78,195</td></tr>
+          <tr><td>Geo coordinates mapping-based</td><td>49,746</td></tr>
+          <tr><td>Infobox property definitions</td><td>25,098</td></tr>
+          <tr><td>Specific mapping-based properties</td><td>5,550</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="team" class="card">
+      <h2>Team</h2>
+      <p><strong>Project Leader:</strong> Sanju Tiwari</p>
+      <p><strong>GSoC Contributors:</strong> Debarghya Datta, Aditya Venkatesh Marada</p>
+      <p><strong>GSoC Mentors:</strong> Ronit Banerjee, Ananaya, Ronak Panchal</p>
+      <p><strong>Advisors:</strong> Tommaso Soru, Julia Holze, Johannes Frey, Milan Dojcinovsk</p>
+      <p><strong>Supported By:</strong> Shodhguru Research Labs</p>
+    </section>
+  </main>
+
+  <footer>
+    Hindi DBpedia is part of the DBpedia chapter ecosystem. Powered by OpenLink Virtuoso.
+  </footer>
+</body>
+</html>
