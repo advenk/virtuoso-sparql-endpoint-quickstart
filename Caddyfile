@@ -1,38 +1,83 @@
 hi.dbpedia.org {
-  encode gzip
+	encode gzip
 
-  # Landing page
-  root * /usr/share/caddy
-  file_server
+	# Landing page
+	root * /usr/share/caddy
+	file_server
 
-  # Virtuoso (SPARQL + HTML browse pages)
-  reverse_proxy /sparql* store:8890
-  reverse_proxy /page* store:8890
-  reverse_proxy /describe* store:8890
-  reverse_proxy /sparql-auth* store:8890
-  reverse_proxy /sparql-graph-crud* store:8890
-  reverse_proxy /sparql-graph-crud-auth* store:8890
-  reverse_proxy /DAV* store:8890
-  reverse_proxy /conductor* store:8890
+	# Virtuoso (SPARQL + DBpedia HTML/data/resource views)
+	reverse_proxy /sparql* store:8890
+	reverse_proxy /sparql/* store:8890
+	reverse_proxy /page* store:8890
+	reverse_proxy /page/* store:8890
+	reverse_proxy /resource* store:8890
+	reverse_proxy /resource/* store:8890
+	reverse_proxy /data* store:8890
+	reverse_proxy /data/* store:8890
+	reverse_proxy /ontology* store:8890
+	reverse_proxy /ontology/* store:8890
+	reverse_proxy /class* store:8890
+	reverse_proxy /class/* store:8890
+	reverse_proxy /property* store:8890
+	reverse_proxy /property/* store:8890
+	reverse_proxy /describe* store:8890
+	reverse_proxy /describe/* store:8890
+	# Virtuoso static assets used by /page and other HTML views
+	reverse_proxy /statics* store:8890
+	reverse_proxy /statics/* store:8890
+	# Virtuoso Faceted Browser (commonly linked from /page)
+	reverse_proxy /fct* store:8890
+	reverse_proxy /fct/* store:8890
+	reverse_proxy /sparql-auth* store:8890
+	reverse_proxy /sparql-auth/* store:8890
+	reverse_proxy /sparql-graph-crud* store:8890
+	reverse_proxy /sparql-graph-crud/* store:8890
+	reverse_proxy /sparql-graph-crud-auth* store:8890
+	reverse_proxy /sparql-graph-crud-auth/* store:8890
+	reverse_proxy /DAV* store:8890
+	reverse_proxy /DAV/* store:8890
+	reverse_proxy /conductor* store:8890
+	reverse_proxy /conductor/* store:8890
 
-  # Optional: enforce HSTS once you're sure everything works on HTTPS.
-  # header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+	# Optional: enforce HSTS once you're sure everything works on HTTPS.
+	# header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
 }
 
 http://178.105.71.188, http://127.0.0.1, http://localhost {
-  encode gzip
+	encode gzip
 
-  # HTTP-only fallback while DNS/TLS is being set up
-  root * /usr/share/caddy
-  file_server
+	# HTTP-only fallback while DNS/TLS is being set up
+	root * /usr/share/caddy
+	file_server
 
-  reverse_proxy /sparql* store:8890
-  reverse_proxy /page* store:8890
-  reverse_proxy /describe* store:8890
-  reverse_proxy /sparql-auth* store:8890
-  reverse_proxy /sparql-graph-crud* store:8890
-  reverse_proxy /sparql-graph-crud-auth* store:8890
-  reverse_proxy /DAV* store:8890
-  reverse_proxy /conductor* store:8890
+	reverse_proxy /sparql* store:8890
+	reverse_proxy /sparql/* store:8890
+	reverse_proxy /page* store:8890
+	reverse_proxy /page/* store:8890
+	reverse_proxy /resource* store:8890
+	reverse_proxy /resource/* store:8890
+	reverse_proxy /data* store:8890
+	reverse_proxy /data/* store:8890
+	reverse_proxy /ontology* store:8890
+	reverse_proxy /ontology/* store:8890
+	reverse_proxy /class* store:8890
+	reverse_proxy /class/* store:8890
+	reverse_proxy /property* store:8890
+	reverse_proxy /property/* store:8890
+	reverse_proxy /describe* store:8890
+	reverse_proxy /describe/* store:8890
+	reverse_proxy /statics* store:8890
+	reverse_proxy /statics/* store:8890
+	reverse_proxy /fct* store:8890
+	reverse_proxy /fct/* store:8890
+	reverse_proxy /sparql-auth* store:8890
+	reverse_proxy /sparql-auth/* store:8890
+	reverse_proxy /sparql-graph-crud* store:8890
+	reverse_proxy /sparql-graph-crud/* store:8890
+	reverse_proxy /sparql-graph-crud-auth* store:8890
+	reverse_proxy /sparql-graph-crud-auth/* store:8890
+	reverse_proxy /DAV* store:8890
+	reverse_proxy /DAV/* store:8890
+	reverse_proxy /conductor* store:8890
+	reverse_proxy /conductor/* store:8890
 }
-
